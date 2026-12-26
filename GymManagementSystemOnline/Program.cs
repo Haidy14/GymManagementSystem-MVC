@@ -1,3 +1,10 @@
+using GymManagementSystemOnline.Contexts;
+using GymManagementSystemOnline.Repositories;
+using GymManagementSystemOnline.Repositories_Contract;
+using Microsoft.EntityFrameworkCore;
+using System.Runtime.ConstrainedExecution;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
 namespace GymManagementSystemOnline
 {
     public class Program
@@ -7,9 +14,20 @@ namespace GymManagementSystemOnline
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews();  // DI Let CLR To Inject object from any controller when any route to this Controller happen
+           
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
-            var app = builder.Build();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefualtConncetion"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefualtConncetion"));
+
+            });
+
+           var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

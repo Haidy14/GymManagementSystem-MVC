@@ -6,9 +6,14 @@ namespace GymManagementSystemOnline.Contexts
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;Database=GymOnline;Trusted_Connection=true;TrustServerCertificate=true");
+        //}
+
+        public GymDbContext(DbContextOptions options ) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymOnline;Trusted_Connection=true;TrustServerCertificate=true");
+
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
