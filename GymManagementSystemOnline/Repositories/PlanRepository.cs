@@ -26,5 +26,18 @@ namespace GymManagementSystemOnline.Repositories
             return await _dbContext.Plans.FindAsync([id], ct);
         }
 
+        public async Task<int> UpdateAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync();
+            }
+            catch(DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+            
+        }
     }
 }

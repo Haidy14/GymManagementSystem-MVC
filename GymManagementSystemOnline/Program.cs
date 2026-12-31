@@ -1,6 +1,9 @@
 using GymManagementSystemOnline.Contexts;
 using GymManagementSystemOnline.Repositories;
 using GymManagementSystemOnline.Repositories_Contract;
+using GymManagementSystemOnline.Service.Contract;
+using GymManagementSystemOnline.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Runtime.ConstrainedExecution;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -14,11 +17,20 @@ namespace GymManagementSystemOnline
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();  // DI Let CLR To Inject object from any controller when any route to this Controller happen
-           
+           builder.Services.AddControllersWithViews();  // DI Let CLR To Inject object from any controller when any route to this Controller happen
+
+            //builder.Services.AddControllersWithViews(options =>
+            //{
+            //    options.Filters.Add(
+            //        new AutoValidateAntiforgeryTokenAttribute()
+            //    );
+            //});
+
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
